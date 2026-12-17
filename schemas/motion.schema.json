@@ -52,6 +52,47 @@
         "minItems": 0
       },
       "minItems": 1
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "t",
+          "value"
+        ],
+        "properties": {
+          "t": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "value": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "curve": {
+            "const": "step"
+          }
+        }
+      }
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
     }
   },
   "required": [
