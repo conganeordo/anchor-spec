@@ -4,7 +4,7 @@ MIT。采用 UTF-8 JSON，数组零基索引，坐标原点在角色中心，x �
 
 ## 可编辑工程 .anchor.json
 
-[JSON Schema · anchor=2](spec/project.schema.json)。顶层 current 是片段名，cursor 是浮点帧号。旧版 anchor=1 使用顶层 frames，读取时升级为 48 帧、24 fps 的主动画。序列化后的向量采用 {"x":0,"y":0}。
+[JSON Schema · anchor=2](schemas/project.schema.json)。顶层 current 是片段名，cursor 是浮点帧号。旧版 anchor=1 使用顶层 frames，读取时升级为 48 帧、24 fps 的主动画。序列化后的向量采用 {"x":0,"y":0}。
 
 - points 存储世界位置 p、固定标志 fixed、可选名称 title、质量 mass 和变形权重 influence。后两项默认 1。rail 记录滑轨原点，axis 为顺时针角度。hinge 为 [起点索引,终点索引,最小角,最大角]，以传入方向到传出方向的有符号夹角计，直线为 0°。
 - 点可带上游索引 parent（从 0 开始，省略为无上游），禁止自引用和环。布尔字段 follow 默认 true，block、locked 默认 false。locked 优先于姿势、位置轨道和求解，使用点的 p。独立位置目标以世界坐标给出，未指定目标的跟随点按上游位移平移一次。block 点允许继承和主动移动，但约束投影权重为零。存在 block 或 locked 的连通组禁止越界联动平移。旧 fixed 保留原语义。相对坐标由两点位置相减得到。
@@ -20,7 +20,7 @@ MIT。采用 UTF-8 JSON，数组零基索引，坐标原点在角色中心，x �
 
 ## 烘焙动作 .motion.json
 
-[JSON Schema · anchor_motion=1](spec/motion.schema.json)。单片段，无项目依赖。name 是片段名，fps 为帧率，帧数取 frames 数组长度。events 与工程同义。layers 只包含可见图层，顺序为画家顺序。
+[JSON Schema · anchor_motion=1](schemas/motion.schema.json)。单片段，无项目依赖。name 是片段名，fps 为帧率，帧数取 frames 数组长度。events 与工程同义。layers 只包含可见图层，顺序为画家顺序。
 
 每层 name 为名称，uv 为 [u,v] 数组，左上为 [0,0]，右下为 [1,1]。triangles 为三角形索引，images 为贴图数组，skins 为套装名到贴图索引映射。每帧按层提供同等数量的状态。每个状态的 xy 是 Base64 编码的小端 IEEE 754 float32 交错序列 x0,y0,x1,y1,…，解码长度必须等于 8 × UV 数量。位置为角色空间绝对坐标。variant 是贴图索引，opacity 范围 0 至 1。
 
