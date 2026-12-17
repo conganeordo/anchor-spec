@@ -383,6 +383,98 @@
                   ]
                 },
                 "minItems": 0
+              },
+              "relative": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "t": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ]
+                    },
+                    "curve": {
+                      "$ref": "#/$defs/curve"
+                    }
+                  },
+                  "required": [
+                    "t",
+                    "value",
+                    "curve"
+                  ]
+                },
+                "minItems": 0
+              },
+              "control": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "t": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "follow": {
+                          "type": "boolean"
+                        },
+                        "locked": {
+                          "type": "boolean"
+                        },
+                        "block": {
+                          "type": "boolean"
+                        },
+                        "world": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "follow",
+                        "locked",
+                        "block",
+                        "world"
+                      ]
+                    },
+                    "curve": {
+                      "const": "step"
+                    }
+                  },
+                  "required": [
+                    "t",
+                    "value",
+                    "curve"
+                  ]
+                },
+                "minItems": 0
               }
             },
             "required": [],
@@ -693,6 +785,139 @@
               },
               "y": {
                 "type": "number"
+              },
+              "tracks": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "amount": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "$ref": "#/$defs/curve"
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "value",
+                          "curve"
+                        ]
+                      },
+                      "minItems": 0
+                    },
+                    "cycles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "value": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "curve": {
+                            "$ref": "#/$defs/curve"
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "value",
+                          "curve"
+                        ]
+                      },
+                      "minItems": 0
+                    },
+                    "damping": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "value": {
+                            "type": "number",
+                            "minimum": 0.01,
+                            "maximum": 5
+                          },
+                          "curve": {
+                            "$ref": "#/$defs/curve"
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "value",
+                          "curve"
+                        ]
+                      },
+                      "minItems": 0
+                    },
+                    "x": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "$ref": "#/$defs/curve"
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "value",
+                          "curve"
+                        ]
+                      },
+                      "minItems": 0
+                    },
+                    "y": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "t": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "curve": {
+                            "$ref": "#/$defs/curve"
+                          }
+                        },
+                        "required": [
+                          "t",
+                          "value",
+                          "curve"
+                        ]
+                      },
+                      "minItems": 0
+                    }
+                  }
+                }
               }
             },
             "required": [
