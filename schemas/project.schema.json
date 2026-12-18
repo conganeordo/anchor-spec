@@ -260,6 +260,12 @@
               }
             }
           }
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contact"
+          }
         }
       },
       "required": [
@@ -480,6 +486,9 @@
             "required": [],
             "additionalProperties": false
           }
+        },
+        "attachment": {
+          "$ref": "#/$defs/attachment"
         }
       },
       "required": [
@@ -947,6 +956,15 @@
           "type": "number",
           "minimum": 0.01,
           "maximum": 100
+        },
+        "material": {
+          "$ref": "#/$defs/material"
+        },
+        "seams": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seam"
+          }
         }
       },
       "required": [
@@ -989,6 +1007,251 @@
           "minItems": 4,
           "maxItems": 4
         }
+      ]
+    },
+    "vector2": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ]
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "$ref": "#/$defs/vector2"
+        },
+        "axis": {
+          "$ref": "#/$defs/vector2"
+        },
+        "offset": {
+          "$ref": "#/$defs/vector2"
+        },
+        "translation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "min_angle": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "max_angle": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "direction",
+        "origin",
+        "axis",
+        "offset",
+        "translation",
+        "rotation",
+        "scale",
+        "angle",
+        "min_angle",
+        "max_angle"
+      ]
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "stiffness": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 5000
+        },
+        "stretch": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 5000
+        },
+        "bend": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 5000
+        },
+        "area": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "seam": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edge": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "paired": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "overlap": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "other",
+        "edge",
+        "paired",
+        "overlap",
+        "radius",
+        "width",
+        "limit"
+      ]
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "pins": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vector2"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ease_in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ease_out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "displacement": {
+          "$ref": "#/$defs/vector2"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pins",
+        "targets",
+        "start",
+        "end",
+        "ease_in",
+        "ease_out",
+        "weight",
+        "tolerance",
+        "displacement"
       ]
     }
   }
