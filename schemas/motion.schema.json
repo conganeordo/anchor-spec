@@ -122,6 +122,16 @@
           },
           "minItems": 3
         },
+        "cut": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
         "triangles": {
           "type": "array",
           "items": {

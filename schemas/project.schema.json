@@ -617,6 +617,130 @@
             "minimum": 0
           }
         },
+        "cut": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pin": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "center": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "rest": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 100000
+              },
+              "gain": {
+                "type": "number",
+                "minimum": -4,
+                "maximum": 4
+              },
+              "cap": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            },
+            "required": [
+              "pin",
+              "center",
+              "rest",
+              "radius",
+              "gain",
+              "cap"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "strip": {
+          "type": "object",
+          "properties": {
+            "swing": {"type":"boolean"},
+            "pins": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "from": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 6
+            },
+            "to": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 6
+            },
+            "round": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "pins",
+            "from",
+            "to",
+            "round"
+          ],
+          "additionalProperties": false
+        },
         "weights": {
           "type": "array",
           "items": {
@@ -1186,6 +1310,7 @@
             "shared",
             "angle",
             "distance",
+            "probe",
             "section"
           ]
         },
