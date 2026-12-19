@@ -707,6 +707,7 @@
           "type": "object",
           "properties": {
             "swing": {"type":"boolean"},
+            "terminal": {"type":"boolean"},
             "pins": {
               "type": "array",
               "items": {
