@@ -16,7 +16,7 @@ MIT。采用 UTF-8 JSON，数组零基索引，坐标原点在角色中心，x �
 
 ### 可选的导出构图
 
-每片段可保存 render 字段。width 和 height 为输出像素，中心 (x,y) 和 view_height 使用世界空间单位。可视宽度为 view_height × width / height。范围为 [start, until)，until=0 代表片段末尾。audio 表示 MP4 是否嵌入参考音轨。烘焙动作只裁切时间范围，不裁切世界空间。文档读取器验证尺寸、总像素和范围。FFmpeg 进程在完成后通过 [Godot OS API](https://docs.godotengine.org/en/stable/classes/class_os.html#class-os-method-get-process-exit-code) 检查退出状态。
+每片段可保存 render 字段。width 和 height 为输出像素，中心 (x,y) 和 view_height 使用世界空间单位。可视宽度为 view_height × width / height。范围为 [start, until)，until=0 代表片段末尾。audio 表示 MP4 是否嵌入参考音轨。烘焙动作只裁切时间范围，不裁切世界空间。文档读取器验证尺寸、总像素和范围。
 
 ## 烘焙动作 .motion.json
 
